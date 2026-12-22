@@ -9,17 +9,53 @@ facebook/bart-large-cnn · HF NER · LangChain + Groq (Llama 3.1)
 ## Features
 
 Semantic search – type an idea ("contrastive learning for images") and get the closest papers, each with a similarity score. It works on the paper database or on your uploaded PDF.
+
 Summarization – short summaries using BART. If you add a Groq API key, a second, cleaner summary is written on top of it (Problem / Approach / Key finding / Why it matters).
+
 Keyword extraction – top keywords with relevance scores, using KeyBERT.
+
 Entity extraction – finds authors, organizations, models, datasets and metrics.
+
 Paper comparison – compares two papers on research objective, methodology, dataset, results and advantages, plus a short verdict.
+
 PDF upload – extracts the text, splits it into chunks and keeps it in its own separate vector index, so it never mixes with the main paper database.
+
 Caching – embeddings and the FAISS index are saved on disk, so only the first run is slow.
 
-## Run
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd YOUR_REPOSITORY_FOLDER
+```
+
+### 2. Install dependencies
+
 ```bash
 pip install -r requirements.txt
-cp .env.example .env      # add GROQ_API_KEY
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file using the example:
+
+```bash
+cp .env.example .env
+```
+
+Add your Groq API key to the `.env` file:
+
+```env
+GROQ_API_KEY=your_api_key_here
+```
+
+The Groq API key is optional. Core features can run without it, subject to the application's implementation.
+
+### 4. Run the application
+
+```bash
 streamlit run app.py
 ```
 
