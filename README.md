@@ -6,7 +6,7 @@ I built it to avoid reading every abstract by hand. It's not perfect, but it sav
 Dataset `CShorten/ML-ArXiv-Papers` · all-MiniLM-L6-v2 · FAISS · KeyBERT ·
 facebook/bart-large-cnn · HF NER · LangChain + Groq (Llama 3.1)
 
-# Features
+## Features
 
 Semantic search – type an idea ("contrastive learning for images") and get the closest papers, each with a similarity score. It works on the paper database or on your uploaded PDF.
 Summarization – short summaries using BART. If you add a Groq API key, a second, cleaner summary is written on top of it (Problem / Approach / Key finding / Why it matters).
