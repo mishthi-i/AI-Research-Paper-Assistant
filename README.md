@@ -1,7 +1,19 @@
 # PaperPulse – AI Research Paper Intelligence
+PaperPulse is a small Streamlit app that helps you make sense of machine learning research papers. You can search thousands of arXiv papers by meaning, upload your own PDF, summarize it, pull out keywords and entities, and compare two papers side by side.
+
+I built it to avoid reading every abstract by hand. It's not perfect, but it saves a lot of time.
 
 Dataset `CShorten/ML-ArXiv-Papers` · all-MiniLM-L6-v2 · FAISS · KeyBERT ·
 facebook/bart-large-cnn · HF NER · LangChain + Groq (Llama 3.1)
+
+Features
+Semantic search – type an idea ("contrastive learning for images") and get the closest papers, each with a similarity score. It works on the paper database or on your uploaded PDF.
+Summarization – short summaries using BART. If you add a Groq API key, a second, cleaner summary is written on top of it (Problem / Approach / Key finding / Why it matters).
+Keyword extraction – top keywords with relevance scores, using KeyBERT.
+Entity extraction – finds authors, organizations, models, datasets and metrics.
+Paper comparison – compares two papers on research objective, methodology, dataset, results and advantages, plus a short verdict.
+PDF upload – extracts the text, splits it into chunks and keeps it in its own separate vector index, so it never mixes with the main paper database.
+Caching – embeddings and the FAISS index are saved on disk, so only the first run is slow.
 
 ## Run
 ```bash
