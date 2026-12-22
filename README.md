@@ -1,68 +1,27 @@
-# ResearchLens AI
+# PaperPulse – AI Research Paper Intelligence
 
-An AI-powered Research Paper Intelligence System built using NLP.
+Dataset `CShorten/ML-ArXiv-Papers` · all-MiniLM-L6-v2 · FAISS · KeyBERT ·
+facebook/bart-large-cnn · HF NER · LangChain + Groq (Llama 3.1)
 
-## Problem Statement
-
-Searching for research papers by keyword often misses relevant work that uses different
-terminology for the same idea, and reading full abstracts to judge relevance is slow.
-This project builds a semantic search pipeline over ~15,000 ML papers that lets you query
-in plain English, get back the most relevant papers ranked by meaning, auto-generated
-summaries, extracted keywords, and a direct comparison between any two papers.
-
-## Example Output
-
-**Query:** `deep learning for medical image analysis`
-
-```
-Paper 1
-Similarity: 0.84
-Title: ...
-Summary: ...
-Keywords: CNN, medical imaging, MRI, segmentation, deep learning
-
-Paper 2
-Similarity: 0.79
-...
+## Run
+```bash
+pip install -r requirements.txt
+cp .env.example .env      # add GROQ_API_KEY
+streamlit run app.py
 ```
 
-**Comparison:** `Paper A` vs `Paper B`
+## Layout
+| File | Purpose |
+|---|---|
+| `config.py` | env vars, constants |
+| `core.py` | dataset loading, embeddings, cached FAISS, PDF extraction/chunking, separate PDF store |
+| `nlp.py` | BART summarizer, KeyBERT, NER |
+| `comparison.py` | LangChain + Groq comparison (5 aspects) |
+| `app.py` | colorful Streamlit UI |
 
-| Feature       | Paper A | Paper B |
-|---------------|---------|---------|
-| Similarity    | 0.81                |
-| Shared Keywords | transformer, attention |
-| Unique to A   | vision, CNN |
-| Unique to B   | NLP, BERT |
-| Verdict       | Loosely related — some shared themes |
+The FAISS index is cached in `cache/` (keyed by dataset size); the first run downloads models and builds it.
+Uploaded PDFs get their own index (`cache/pdf_<name>.*`), never mixed with the paper database.
 
-## Features
-
-- Semantic Search using Sentence Transformers
-- FAISS Vector Database
-- Research Paper Summarization
-- Keyword Extraction using KeyBERT
-- LangChain Integration
-- Paper Comparison
-
-## Tech Stack
-
-- Python
-- Sentence Transformers
-- FAISS
-- Hugging Face Transformers
-- KeyBERT
-- LangChain
-- Pandas
-- Google Colab
-
-## Dataset
-
-ML-ArXiv Papers Dataset
-
-## Future Improvements
-
-- Streamlit Web App
-- PDF Upload
-- Citation Recommendation
-- Research Trend Visualization
+## Notes
+- Similarity = cosine (normalised vectors + inner product).
+- NER: `dslim/bert-large-NER` gives people/orgs/misc; Models, Datasets and Metrics use keyword lexicons on top. For better precision, swap `NER_MODEL` in `.env` for a scientific-NER model.
